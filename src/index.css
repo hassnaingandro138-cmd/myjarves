@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: 'Chakra Petch', sans-serif;
+  --font-sans: 'Outfit', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+@layer base {
+  body {
+    background-color: #030712;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    user-select: none;
+  }
+}
+
+/* Custom futuristic animations */
+@keyframes spinClockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinCounterClockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes pulseCore {
+  0%, 100% {
+    transform: scale(0.98);
+    filter: drop-shadow(0 0 25px rgba(6, 182, 212, 0.65));
+  }
+  50% {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 55px rgba(6, 182, 212, 0.95)) drop-shadow(0 0 80px rgba(59, 130, 246, 0.5));
+  }
+}
+
+@keyframes radarSweep {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(1000%); }
+}
+
+.animate-spin-slow {
+  animation: spinClockwise 25s linear infinite;
+}
+
+.animate-spin-reverse-slow {
+  animation: spinCounterClockwise 35s linear infinite;
+}
+
+.animate-spin-medium {
+  animation: spinClockwise 14s linear infinite;
+}
+
+.animate-spin-reverse-fast {
+  animation: spinCounterClockwise 8s linear infinite;
+}
+
+.animate-pulse-core {
+  animation: pulseCore 3s ease-in-out infinite;
+}
+
+.animate-radar-sweep {
+  animation: radarSweep 4s linear infinite;
+}
+
+.animate-scanline {
+  animation: scanline 8s linear infinite;
+}
+
+/* Glassmorphism and futuristic glows */
+.jarvis-glow-cyan {
+  text-shadow: 0 0 10px rgba(6, 182, 212, 0.7), 0 0 20px rgba(6, 182, 212, 0.4);
+}
+
+.jarvis-box-glow {
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.15), inset 0 0 15px rgba(6, 182, 212, 0.05);
+}
+
+.jarvis-card {
+  background: rgba(10, 15, 30, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(6, 182, 212, 0.2);
+}
